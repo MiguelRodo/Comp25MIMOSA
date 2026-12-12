@@ -1,31 +1,5 @@
 {
-  "name": "Modified Rocker/BioConductor Dev Container",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
-  "features": {
-    "ghcr.io/MiguelRodo/DevContainerFeatures/repos:1": {},
-    "ghcr.io/MiguelRodo/DevContainerFeatures/config-r:2": {
-      "debug": true,
-      "debugRenv": true
-    },
-    "ghcr.io/rocker-org/devcontainer-features/r-rig:1": {
-      "installDevTools": false,
-      "installREnv": true,
-      "installRadian": true,
-      "version": "none",
-      "pakVersion": "auto",
-      "vscodeRSupport": "minimal",
-      "pandocVersion": "auto"
-    },
-    "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-      "packages": "xvfb,vim,libcurl4-openssl-dev,libsecret-1-dev,jq"
-    },
-    "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {
-      "installTinyTex": true
-    }
-  },
+  "name": "Comp25MIMOSA (R 4.6.2, Bioconductor 3.24)",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -34,7 +8,11 @@
         "GitHub.copilot",
         "GitHub.copilot-chat",
         "bierner.markdown-preview-github-styles"
-      ]
+      ],
+      "settings": {
+        "r.rterm.linux": "arf",
+        "r.bracketedPaste": true
+      }
     },
     "codespaces": {
       "repositories": {
@@ -56,5 +34,7 @@
         }
       }
     }
-  }
+  },
+  "image": "ghcr.io/miguelrodo/devcontainers-main:v1.16.0",
+  "postStartCommand": "if grep -q '^[[:space:]]*[^#[:space:]]' repos-to-clone.list; then repos clone --file repos-to-clone.list && repos workspace --file repos-to-clone.list; fi"
 }
