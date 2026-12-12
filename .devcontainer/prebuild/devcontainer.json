@@ -1,12 +1,40 @@
 {
-  "image": "ghcr.io/miguelrodo/comp25mimosa-main",
+  "name": "Comp25MIMOSA (R 4.6.2, Bioconductor 3.24)",
   "customizations": {
     "vscode": {
       "extensions": [
         "quarto.quarto",
         "REditorSupport.r",
-        "mathematic.vscode-pdf"
-      ]
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "bierner.markdown-preview-github-styles"
+      ],
+      "settings": {
+        "r.rterm.linux": "arf",
+        "r.bracketedPaste": true
+      }
+    },
+    "codespaces": {
+      "repositories": {
+        "MiguelRodo/Analysis25MIMOSAWitbooi": {
+          "permissions": {
+            "actions": "write",
+            "contents": "write",
+            "packages": "read",
+            "workflows": "write"
+          }
+        },
+        "MiguelRodo/Analysis25MIMOSALimane": {
+          "permissions": {
+            "actions": "write",
+            "contents": "write",
+            "packages": "read",
+            "workflows": "write"
+          }
+        }
+      }
     }
-  }
+  },
+  "image": "ghcr.io/miguelrodo/devcontainers-main:v1.16.0",
+  "postStartCommand": "if grep -q '^[[:space:]]*[^#[:space:]]' repos-to-clone.list; then repos clone --file repos-to-clone.list && repos workspace --file repos-to-clone.list; fi"
 }
